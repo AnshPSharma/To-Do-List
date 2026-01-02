@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { signup } from "../api/authAPI";
+import { signup } from "../api/authApi";
 
 export default function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("pat");
+  const [role, setRole] = useState("PAT");
   const navigate = useNavigate();
 
   const handleSignup = async () => {
@@ -15,7 +15,7 @@ export default function Signup() {
         name,
         email,
         password,
-        role: role.toUpperCase()
+        role,
       });
       navigate("/login");
     } catch {
@@ -39,18 +39,18 @@ export default function Signup() {
 
           <div className="flex gap-4 mb-4">
             <button
-              onClick={() => setRole("mentor")}
+              onClick={() => setRole("MENTOR")}
               className={`flex-1 py-2 rounded-lg ${
-                role === "mentor" ? "bg-slate-800 text-white" : "border"
+                role === "MENTOR" ? "bg-slate-800 text-white" : "border"
               }`}
             >
               Mentor
             </button>
 
             <button
-              onClick={() => setRole("pat")}
+              onClick={() => setRole("PAT")}
               className={`flex-1 py-2 rounded-lg ${
-                role === "pat" ? "bg-slate-800 text-white" : "border"
+                role === "PAT" ? "bg-slate-800 text-white" : "border"
               }`}
             >
               PAT
@@ -75,7 +75,7 @@ export default function Signup() {
 
           <button
             onClick={handleSignup}
-            className="bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
+            className="bg-blue-500 text-white py-3 rounded-lg font-semibold"
           >
             Register
           </button>
@@ -86,7 +86,7 @@ export default function Signup() {
           <p className="mb-8">Already have an account?</p>
           <button
             onClick={() => navigate("/login")}
-            className="px-8 py-3 border-2 border-white rounded-lg hover:bg-white hover:text-blue-500 transition"
+            className="px-8 py-3 border-2 border-white rounded-lg"
           >
             Login
           </button>

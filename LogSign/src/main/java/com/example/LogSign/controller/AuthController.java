@@ -1,6 +1,7 @@
 package com.example.LogSign.controller;
 
 import com.example.LogSign.Entity.User;
+import com.example.LogSign.security.JwtUtil;
 import com.example.LogSign.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -11,26 +12,36 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final JwtUtil jwtUtil;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, JwtUtil jwtUtil) {
         this.userService = userService;
+        this.jwtUtil = jwtUtil;
     }
 
     @PostMapping("/signup")
-    public User signup(@Valid @RequestBody SignupRequest request) {
-        return userService.signup(
+    public String signup(@Valid @RequestBody SignupRequest request) {
+        userService.signup(
                 request.name(),
                 request.email(),
                 request.password(),
                 request.role()
         );
+        return "User registered successfully";
     }
 
     @PostMapping("/login")
-    public User login(@RequestBody LoginRequest request) {
-        return userService.login(
+    public AuthResponse login(@RequestBody LoginRequest request) {
+        User user = userService.login(
                 request.email(),
                 request.password()
         );
+
+        String token = jwtUtil.generateToken(
+                user.getEmail(),
+                user.getRole()
+        );
+
+        return new AuthResponse(token, user.getRole().name());
     }
 }

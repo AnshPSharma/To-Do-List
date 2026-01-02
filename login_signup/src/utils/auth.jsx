@@ -1,15 +1,14 @@
-export const loginUser = (role) => {
-  localStorage.setItem("isAuthenticated", "true");
+export const loginUser = (token, role) => {
+  localStorage.setItem("token", token);
   localStorage.setItem("role", role);
 };
 
 export const logoutUser = () => {
-  localStorage.removeItem("isAuthenticated");
-  localStorage.removeItem("role");
+  localStorage.clear();
 };
 
 export const isAuthenticated = () => {
-  return localStorage.getItem("isAuthenticated") === "true";
+  return !!localStorage.getItem("token");
 };
 
 export const getRole = () => {

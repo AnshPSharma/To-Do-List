@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../api/authAPI";
+import { login } from "../api/authApi";
 import { loginUser } from "../utils/auth";
 
 export default function Login() {
@@ -10,9 +10,11 @@ export default function Login() {
 
   const handleLogin = async () => {
     try {
-      const user = await login({ email, password });
-      loginUser(user.role.toLowerCase());
-      if (user.role === "MENTOR") {
+      const res = await login({ email, password });
+
+      loginUser(res.token, res.role);
+
+      if (res.role === "MENTOR") {
         navigate("/mentor/dashboard");
       } else {
         navigate("/pat/dashboard");
@@ -30,7 +32,7 @@ export default function Login() {
           <p className="mb-8">Don't have an account?</p>
           <button
             onClick={() => navigate("/signup")}
-            className="px-8 py-3 border-2 border-white rounded-lg hover:bg-white hover:text-blue-500 transition"
+            className="px-8 py-3 border-2 border-white rounded-lg"
           >
             Register
           </button>
@@ -57,7 +59,7 @@ export default function Login() {
 
           <button
             onClick={handleLogin}
-            className="bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
+            className="bg-blue-500 text-white py-3 rounded-lg font-semibold"
           >
             Login
           </button>

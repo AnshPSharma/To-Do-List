@@ -12,14 +12,13 @@ public record SignupRequest(
         String name,
 
         @NotBlank
-        @Email(message = "Invalid email format")
+        @Email
         String email,
 
         @NotBlank
-        @Size(min = 8, message = "Password must be at least 8 characters")
+        @Size(min = 8)
         @Pattern(
-                regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).*$",
-                message = "Password must contain 1 uppercase, 1 number, and 1 special character"
+                regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).*$"
         )
         String password,
 
